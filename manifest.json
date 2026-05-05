@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Rominify",
+  "version": "1.0.0",
+  "description": "Summarize any webpage instantly using Gemini AI.",
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Rominify — Page Summarizer"
+  },
+
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "options_page": "options/options.html",
+
+  "permissions": ["activeTab", "storage", "scripting"],
+
+  "host_permissions": ["https://rominify-proxy.onrender.com/*"]
+}
